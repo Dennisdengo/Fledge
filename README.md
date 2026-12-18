@@ -13,7 +13,7 @@
   <a href="https://github.com/Dennisdengo/Fledge/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/macOS-14%2B%20%C2%B7%20arm64-black" alt="macOS 14+ arm64" />
   <img src="https://img.shields.io/badge/Swift-5.9-orange" alt="Swift 5.9" />
-  <img src="https://img.shields.io/badge/version-1.2.3%20(build%2015)-success" alt="Version 1.2.3 (build 15)" />
+  <img src="https://img.shields.io/badge/version-1.2.4%20(build%2016)-success" alt="Version 1.2.4 (build 16)" />
 </p>
 
 <p align="center">简体中文 | <a href="README.en.md">English</a></p>
@@ -98,21 +98,23 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| [`dist/Fledge-1.2.3.dmg`](dist/Fledge-1.2.3.dmg) | 最新安装包（约 4.8 MB，内含 Fledge.app 与 Applications 快捷方式） |
-| [`dist/Fledge-1.2.3.dmg.sha256`](dist/Fledge-1.2.3.dmg.sha256) | 校验文件：`dc86e5174354d5af645e96496abc5139ecb25d62af90b2b6367e179158c2c01a` |
+| [`dist/Fledge-1.2.4.dmg`](dist/Fledge-1.2.4.dmg) | 最新安装包（约 4.8 MB，内含 Fledge.app 与 Applications 快捷方式） |
+| [`dist/Fledge-1.2.4.dmg.sha256`](dist/Fledge-1.2.4.dmg.sha256) | 校验文件：`61569394da150ac2a32245a499b564e289fe869198af9b75925ebe0545255ebd`（5,050,515 字节） |
 
 ```bash
 # 校验（在 dist/ 目录内执行，输出 OK 即一致）
-shasum -a 256 -c Fledge-1.2.3.dmg.sha256
+shasum -a 256 -c Fledge-1.2.4.dmg.sha256
 
 # 打开 DMG 后把 Fledge.app 拖入「应用程序」
-open Fledge-1.2.3.dmg
+open Fledge-1.2.4.dmg
 ```
 
 首次打开说明：本项目使用本地签名，**未经过 Apple 公证**，首次打开如提示「无法验证开发者」或「已损坏」：
 
 - 在「应用程序」中 **右键 → 打开**，或到「系统设置 › 隐私与安全性」点击「仍要打开」；或
 - 在终端执行：`xattr -dr com.apple.quarantine /Applications/Fledge.app`
+
+> **安装包图标说明**：DMG 卷、安装窗口与 `Fledge.app` 均内置品牌图标；Finder 为 `.dmg` 文件本身显示的自定义图标保存在 macOS 扩展属性（`FinderInfo` + `ResourceFork`）中，Git 克隆与网页下载不会携带这些属性。若 `dist/` 中的安装包在 Finder 里显示为通用白色图标，在仓库目录执行一次 `bash scripts/set_dmg_icon.sh dist/Fledge-1.2.4.dmg` 即可恢复品牌图标（仅写扩展属性，不改变文件内容与 SHA-256）；重新运行 `bash scripts/make_dmg.sh` 时也会自动应用并校验。
 
 ### 3. 配置国产大模型（以 DeepSeek 为例）
 
@@ -256,9 +258,9 @@ Fledge/
 │   └── Support/                 main、SelfTest、Bench、MouseCheck、VoiceCheck、Utilities
 ├── Resources/                   Info.plist、Fledge.icns、BrandMark 等品牌资源、中英本地化字符串、图标源图
 ├── scripts/                     build_app.sh、test.sh、make_dmg.sh、version.sh、mock_llm.py、
-│                                setup_voice.py、voice_service.py、sign_app.sh、bench.sh、make_icon.py
+│                                setup_voice.py、voice_service.py、sign_app.sh、bench.sh、make_icon.py、set_dmg_icon.sh
 ├── docs/                        screenshots/ 界面截图；DEVELOPMENT*.md 完整工程文档
-├── dist/                        最新安装包 Fledge-1.2.3.dmg 与 SHA-256 校验文件
+├── dist/                        最新安装包 Fledge-1.2.4.dmg 与 SHA-256 校验文件
 └── .build/                      编译产物（不纳入版本控制）
 ```
 

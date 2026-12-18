@@ -18,5 +18,5 @@ __pycache__/
 
 # Release artifacts: only the latest installer is tracked (see README / Releases)
 dist/*
-!dist/Fledge-1.2.3.dmg
-!dist/Fledge-1.2.3.dmg.sha256
+!dist/Fledge-1.2.4.dmg
+!dist/Fledge-1.2.4.dmg.sha256

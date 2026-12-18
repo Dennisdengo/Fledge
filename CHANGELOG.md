@@ -4,6 +4,14 @@
 
 > 说明：本仓库目录不包含 `.git` 历史，以下内容依据 `README.zh-CN.md`、源码模块与开发记录整理。版本号唯一来源为 `scripts/version.sh`（`build_app.sh` 与 `make_dmg.sh` 共用），发布前检查会校验编译期版本、打包产物 `Info.plist` 与模板一致。
 
+## [1.2.4] - 2026-12-18
+
+### Fixed（修复）
+
+- **安装包在 Finder 中缺失品牌图标**：根因是 Finder 为 `.dmg` 文件本身保存的自定义图标写在 macOS 扩展属性（`com.apple.FinderInfo` + `com.apple.ResourceFork`）里，Git 检出、API/GitHub 上传与网页下载都不会携带这类属性；仓库首次开源同步（`git fetch` + `reset --hard origin/main`）后，`dist/` 下的 DMG 被 Git blob 重写，扩展属性丢失，Finder 因而退回通用白色文档图标。DMG 卷内的 `.VolumeIcon.icns`、卷自定义图标标记与 `Fledge.app` 的 `Fledge.icns` 本身一直完好。
+- **打包与校验加固**：新增 `scripts/set_dmg_icon.sh`（编译/复用 `set_file_icon.swift` 应用品牌图标，校验 `FinderInfo` 与 `ResourceFork` 非空，并确认应用图标前后 SHA-256 不变；默认作用于当前 `dist/Fledge-<version>.dmg`）。`scripts/make_dmg.sh` 改用该脚本应用并校验 `.dmg` 文件图标；打包前校验 `Fledge.app` 的 `CFBundleIconFile=Fledge` 与 `Contents/Resources/Fledge.icns`；挂载可写镜像后校验卷根 `FinderInfo` 自定义图标标记与 `.VolumeIcon.icns` 和源图标字节一致后才卸载。
+- **重新生成并验证**：版本升至 **1.2.4（build 16）**（`scripts/version.sh`、`Resources/Info.plist`）；重新构建（530 项自测通过）并生成 `dist/Fledge-1.2.4.dmg`（5,050,515 字节，SHA-256 `61569394da150ac2a32245a499b564e289fe869198af9b75925ebe0545255ebd`）。校验：`xattr` 含 `FinderInfo` + 3,005,528 字节十六进制 ResourceFork 数据；`NSWorkspace.icon(forFile:)` 图标哈希与无扩展属性的同字节副本不同；挂载后 `/Volumes/Fledge` 含 `.VolumeIcon.icns`、卷根 `FinderInfo` 标记、`Fledge.app/Contents/Resources/Fledge.icns` 与 `CFBundleIconFile=Fledge`。README 中英文同步版本、安装包链接/校验值与「安装包图标说明」（克隆/下载后可用 `scripts/set_dmg_icon.sh` 恢复 Finder 图标，不改 SHA-256）。
+
 ## [1.2.3] - 2026-12-18
 
 ### Added（新增）

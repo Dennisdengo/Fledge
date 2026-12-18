@@ -5,8 +5,8 @@
 
 - App name: **初羽** in the Chinese UI, **Fledge** in the English UI (bundle ID `com.fledge.app`)
 - Minimum system: macOS 14.0 (arm64, Apple Silicon)
-- Installer: `dist/Fledge-1.2.3.dmg` (contains Fledge.app and an "Applications" shortcut; `Fledge-1.2.3.dmg.sha256` sits next to it)
-- Version: **1.2.3** (build 15; single source `scripts/version.sh`) · Changelog: [CHANGELOG.md](../CHANGELOG.md) · 中文说明：[README.md](../README.md)
+- Installer: `dist/Fledge-1.2.4.dmg` (contains Fledge.app and an "Applications" shortcut; `Fledge-1.2.4.dmg.sha256` sits next to it)
+- Version: **1.2.4** (build 16; single source `scripts/version.sh`) · Changelog: [CHANGELOG.md](../CHANGELOG.md) · 中文说明：[README.md](../README.md)
 - **Global UI language**: switch between Simplified Chinese / English instantly; every string (windows, menu bar, panel, settings, onboarding, history, errors, system prompt) refreshes immediately
 
 ![Console · Chinese](screenshots/console-zh.jpg)
@@ -30,7 +30,7 @@ open ".build/Fledge.app"
 #    (if not installed, switch to the system-voice fallback in Settings › Voice › Speech engine)
 python3 scripts/setup_voice.py
 
-# 5. Package the DMG (reads scripts/version.sh -> dist/Fledge-1.2.3.dmg and .sha256)
+# 5. Package the DMG (reads scripts/version.sh -> dist/Fledge-1.2.4.dmg and .sha256)
 bash scripts/make_dmg.sh
 
 # 6. Optional: built-in self-test (no network needed, uses a local mock LLM; includes local voice loopback if installed)
@@ -42,7 +42,7 @@ python3 scripts/mock_llm.py >/dev/null 2>&1 &   # local mock LLM on port 18089
 
 > Installing the DMG: open it, drag **Fledge.app** into Applications. Because the build is ad-hoc signed, the first launch needs System Settings › Privacy & Security › "Open Anyway" (or `xattr -dr com.apple.quarantine "/Applications/Fledge.app"`). The app is a menu-bar agent (`LSUIElement`) and appears in the top-right status bar after launch. The name shown in Applications and notifications follows the system language ("初羽" or "Fledge"), localized via `Resources/zh-Hans.lproj` and `Resources/en.lproj` `InfoPlist.strings`.
 
-> Release checks and verification: `scripts/build_app.sh` runs the release checks after building and prints `[PASS]/[FAIL]` for each item (dependencies, icon/localizations, version stamp, codesign, `--selftest`). `scripts/test.sh` re-runs the self-test on its own, and `cd dist && shasum -a 256 -c Fledge-1.2.3.dmg.sha256` verifies the installer. See Section 9 for details.
+> Release checks and verification: `scripts/build_app.sh` runs the release checks after building and prints `[PASS]/[FAIL]` for each item (dependencies, icon/localizations, version stamp, codesign, `--selftest`). `scripts/test.sh` re-runs the self-test on its own, and `cd dist && shasum -a 256 -c Fledge-1.2.4.dmg.sha256` verifies the installer. See Section 9 for details.
 
 ## 2. UI Language (Simplified Chinese / English)
 
@@ -270,7 +270,7 @@ Fledge/
 │                       bench.sh (one-shot build + benchmark), setup_voice.py (one-shot local voice runtime + open-source models Kokoro-82M / streaming Zipformer; --no-models / --force-download), voice_service.py (local TTS/ASR daemon)
 ├── screenshots/   Chinese and English UI screenshots
 ├── .build/              Compiled Fledge.app (generated/FledgeBuildInfo.swift comes from version.sh)
-└── dist/               Fledge-1.2.3.dmg and its SHA256
+└── dist/               Fledge-1.2.4.dmg and its SHA256
 ```
 
 - Swift 5.9 / SwiftUI with no third-party Swift dependencies; system frameworks only (SwiftUI, AppKit, ScreenCaptureKit, AVFoundation, Speech, CoreGraphics, ApplicationServices, Security, ServiceManagement, Combine). Voice defaults to local open-source models (Kokoro-82M speech synthesis + streaming Zipformer Chinese/English speech recognition, inferred offline by sherpa-onnx in a Python daemon); system `Speech` / `AVSpeechSynthesizer` is only an explicit fallback in Settings (see Section 10).
@@ -304,7 +304,7 @@ Fledge/
   5. **Version stamp**: `CFBundleShortVersionString` / `CFBundleVersion` in `Contents/Info.plist` match `scripts/version.sh`, and `.build/generated/FledgeBuildInfo.swift` is generated from the same source (edit only `scripts/version.sh` to bump the version);
   6. **Signature check**: `codesign --verify --deep --strict` passes; signing prefers the stable local identity from `scripts/sign_app.sh` (designated requirement fixed at `identifier "com.fledge.app" and certificate root = H"…"`, so grants survive updates) and falls back to ad-hoc when unavailable;
   7. **Self-test**: calls `scripts/test.sh --selftest-only`; every `--selftest` assertion passes and prints `== ALL PASS ==` (`--no-selftest` or `FLEDGE_SKIP_SELFTEST=1` skips it).
-  `bash scripts/make_dmg.sh` (uses the brand logo `Resources/Fledge.icns` for both the mounted volume icon and the `.dmg` file icon, and removes its staging copies) reads `scripts/version.sh`, first checks that `.build/Fledge.app`'s version and build number match, then produces `dist/Fledge-1.2.3.dmg` (verified with `hdiutil verify`) and writes `dist/Fledge-1.2.3.dmg.sha256` (content `<sha256>  Fledge-1.2.3.dmg`, verifiable inside `dist/` with `shasum -a 256 -c`).
+  `bash scripts/make_dmg.sh` (uses the brand logo `Resources/Fledge.icns` for both the mounted volume icon and the `.dmg` file icon, and removes its staging copies) reads `scripts/version.sh`, first checks that `.build/Fledge.app`'s version and build number match, then produces `dist/Fledge-1.2.4.dmg` (verified with `hdiutil verify`) and writes `dist/Fledge-1.2.4.dmg.sha256` (content `<sha256>  Fledge-1.2.4.dmg`, verifiable inside `dist/` with `shasum -a 256 -c`).
 - **Performance benchmark**: `bash scripts/bench.sh [--no-build] [--rounds N]` builds the app, starts the mock LLM, runs `Fledge --bench --mock …` and prints parseable `BENCH <key> <value> <unit>` lines (also saved to `.build/bench/bench-latest.log`). Metrics and methods:
   - Cold launch to menu-bar icon: `Fledge --bench-launch` measures from process entry until the status item window is visible, 5 runs with median (script wall time also reported);
   - Idle / running RSS: real GUI idle footprint via `Fledge --bench-idle` sampled after 2 s; the headless benchmark measures idle at start and peak while a stream is running with a background sampler (`phys_footprint` and `resident_size`);

@@ -13,7 +13,7 @@
   <a href="https://github.com/Dennisdengo/Fledge/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/macOS-14%2B%20%C2%B7%20arm64-black" alt="macOS 14+ arm64" />
   <img src="https://img.shields.io/badge/Swift-5.9-orange" alt="Swift 5.9" />
-  <img src="https://img.shields.io/badge/version-1.2.3%20(build%2015)-success" alt="Version 1.2.3 (build 15)" />
+  <img src="https://img.shields.io/badge/version-1.2.4%20(build%2016)-success" alt="Version 1.2.4 (build 16)" />
 </p>
 
 <p align="center"><a href="README.md">简体中文</a> | English</p>
@@ -82,15 +82,17 @@ Get the latest installer from [Releases](https://github.com/Dennisdengo/Fledge/r
 
 | File | Notes |
 | --- | --- |
-| [`dist/Fledge-1.2.3.dmg`](dist/Fledge-1.2.3.dmg) | Latest installer (~4.8 MB; Fledge.app + Applications shortcut) |
-| [`dist/Fledge-1.2.3.dmg.sha256`](dist/Fledge-1.2.3.dmg.sha256) | SHA-256: `dc86e5174354d5af645e96496abc5139ecb25d62af90b2b6367e179158c2c01a` |
+| [`dist/Fledge-1.2.4.dmg`](dist/Fledge-1.2.4.dmg) | Latest installer (~4.8 MB; Fledge.app + Applications shortcut) |
+| [`dist/Fledge-1.2.4.dmg.sha256`](dist/Fledge-1.2.4.dmg.sha256) | SHA-256: `61569394da150ac2a32245a499b564e289fe869198af9b75925ebe0545255ebd` (5,050,515 bytes) |
 
 ```bash
-shasum -a 256 -c Fledge-1.2.3.dmg.sha256   # run inside dist/
-open Fledge-1.2.3.dmg                       # drag Fledge.app to Applications
+shasum -a 256 -c Fledge-1.2.4.dmg.sha256   # run inside dist/
+open Fledge-1.2.4.dmg                       # drag Fledge.app to Applications
 ```
 
 The build is ad-hoc signed and **not notarised by Apple**. On first launch, if macOS says the developer cannot be verified or the app is damaged: right-click → **Open** in Applications, allow it in System Settings › Privacy & Security, or run `xattr -dr com.apple.quarantine /Applications/Fledge.app`.
+
+> **Installer icon note**: the DMG volume, installer window and `Fledge.app` all embed the brand icon. Finder's custom icon for the `.dmg` file itself lives in macOS extended attributes (`FinderInfo` + `ResourceFork`), which Git checkouts and web downloads do not carry. If `dist/` shows a plain white document icon in Finder, run `bash scripts/set_dmg_icon.sh dist/Fledge-1.2.4.dmg` from the repo root once to restore the brand icon (attributes only — file content and SHA-256 are unchanged); `bash scripts/make_dmg.sh` also applies and verifies it automatically.
 
 ### Configure a Chinese LLM (DeepSeek example)
 
@@ -157,9 +159,9 @@ Sources/Fledge/
   Support/   main, SelfTest, Bench, MouseCheck, VoiceCheck, Utilities
 Resources/   Info.plist, Fledge.icns, brand assets, localisations
 scripts/     build_app.sh, test.sh, make_dmg.sh, version.sh, mock_llm.py, setup_voice.py,
-             voice_service.py, sign_app.sh, bench.sh, make_icon.py
+             voice_service.py, sign_app.sh, bench.sh, make_icon.py, set_dmg_icon.sh
 docs/        screenshots/, DEVELOPMENT.md, DEVELOPMENT.zh-CN.md
-dist/        Fledge-1.2.3.dmg + SHA-256
+dist/        Fledge-1.2.4.dmg + SHA-256
 ```
 
 ---

@@ -5,8 +5,8 @@
 
 - 应用名：中文界面显示 **初羽**，英文界面显示 **Fledge**（Bundle ID `com.fledge.app`）
 - 最低系统：macOS 14.0（arm64，Apple Silicon）
-- 安装包：`dist/Fledge-1.2.3.dmg`（内含 Fledge.app 与「Applications」快捷方式，同目录附 `Fledge-1.2.3.dmg.sha256`）
-- 版本：**1.2.3**（build 15；单一来源 `scripts/version.sh`） · 变更记录：[CHANGELOG.md](../CHANGELOG.md) · English: [README.en.md](../README.en.md)
+- 安装包：`dist/Fledge-1.2.4.dmg`（内含 Fledge.app 与「Applications」快捷方式，同目录附 `Fledge-1.2.4.dmg.sha256`）
+- 版本：**1.2.4**（build 16；单一来源 `scripts/version.sh`） · 变更记录：[CHANGELOG.md](../CHANGELOG.md) · English: [README.en.md](../README.en.md)
 - **全局界面语言**：支持简体中文 / English 即时切换，全文案（窗口、菜单栏、面板、设置、引导、历史记录、报错、系统提示词）随语言立即刷新
 
 ![控制台 · 中文](screenshots/console-zh.jpg)
@@ -26,7 +26,7 @@ open ".build/Fledge.app"
 # 4. 安装本地离线语音引擎（约 480MB：Kokoro-82M 中英自然语音合成 + 流式 Zipformer 中英语音识别）。默认语音引擎即为本地开源模型，完全离线、不依赖在线服务；首次使用前执行一次（未安装时可在「设置 › 语音 › 语音引擎」切到系统语音回退）
 python3 scripts/setup_voice.py
 
-# 5. 打包 DMG（按 scripts/version.sh 生成 dist/Fledge-1.2.3.dmg 与 .sha256）
+# 5. 打包 DMG（按 scripts/version.sh 生成 dist/Fledge-1.2.4.dmg 与 .sha256）
 bash scripts/make_dmg.sh
 
 # 6. 可选：内置自测（不需要联网，使用本地模拟 LLM；已安装本地语音引擎时附带本地语音回环测试）
@@ -38,7 +38,7 @@ python3 scripts/mock_llm.py >/dev/null 2>&1 &   # 本地模拟 LLM，端口 1808
 
 > 安装 DMG：双击打开，把 **Fledge.app** 拖进 Applications。Ad-hoc 签名在首次打开时需在「系统设置 › 隐私与安全性」点「仍要打开」（或 `xattr -dr com.apple.quarantine "/Applications/Fledge.app"`）。应用为菜单栏小程序（`LSUIElement`），启动后出现在屏幕右上角状态栏。系统「应用程序」与通知中显示的名称会随系统语言显示为「初羽」或「Fledge」（由 `Resources/zh-Hans.lproj`、`Resources/en.lproj` 的 `InfoPlist.strings` 本地化）。
 
-> 发布前检查与校验：`scripts/build_app.sh` 编译后默认执行发布前检查并打印 `[PASS]/[FAIL]`（无第三方依赖、图标与本地化资源、版本写入、codesign、`--selftest`），`scripts/test.sh` 单独复跑自测，`cd dist && shasum -a 256 -c Fledge-1.2.3.dmg.sha256` 校验安装包；详见第九章。
+> 发布前检查与校验：`scripts/build_app.sh` 编译后默认执行发布前检查并打印 `[PASS]/[FAIL]`（无第三方依赖、图标与本地化资源、版本写入、codesign、`--selftest`），`scripts/test.sh` 单独复跑自测，`cd dist && shasum -a 256 -c Fledge-1.2.4.dmg.sha256` 校验安装包；详见第九章。
 
 ## 二、界面语言（简体中文 / English）
 
@@ -268,7 +268,7 @@ Fledge/
 │                       bench.sh（一键构建+基准测量）、setup_voice.py（一键安装本地语音环境与开源模型 Kokoro-82M / 流式 Zipformer，支持 --no-models / --force-download）、voice_service.py（本地 TTS/ASR 常驻服务）
 ├── screenshots/   中英文界面截图
 ├── .build/              编译产物 Fledge.app（generated/FledgeBuildInfo.swift 由版本脚本生成）
-└── dist/               Fledge-1.2.3.dmg 及 SHA256
+└── dist/               Fledge-1.2.4.dmg 及 SHA256
 ```
 
 - Swift 5.9 / SwiftUI，无 Swift 第三方依赖；仅使用系统框架（SwiftUI、AppKit、ScreenCaptureKit、AVFoundation、Speech、CoreGraphics、ApplicationServices、Security、ServiceManagement、Combine）。语音默认使用本地开源模型（Kokoro-82M 语音合成 + 流式 Zipformer 中英语音识别，经 sherpa-onnx 在 Python 常驻子进程中离线推理）；系统 `Speech` / `AVSpeechSynthesizer` 仅作为设置中的显式回退（见「十、语音」）。
@@ -302,7 +302,7 @@ Fledge/
   5. **版本写入**：`Contents/Info.plist` 的 `CFBundleShortVersionString` / `CFBundleVersion` 与 `scripts/version.sh` 一致，`.build/generated/FledgeBuildInfo.swift` 由同一来源生成（改版本只需编辑 `scripts/version.sh`）；
   6. **签名校验**：`codesign --verify --deep --strict` 通过；优先由 `scripts/sign_app.sh` 用稳定本地身份签名（designated requirement 固定为 `identifier "com.fledge.app" and certificate root = H"…"`，升级保留已授权限），不可用时回退 Ad-hoc；
   7. **自测**：调用 `scripts/test.sh --selftest-only`，`--selftest` 全部断言通过且输出 `== ALL PASS ==`（`--no-selftest` 或 `FLEDGE_SKIP_SELFTEST=1` 可跳过）。
-  `bash scripts/make_dmg.sh`（卷图标与 `.dmg` 文件图标均使用品牌徽标 `Resources/Fledge.icns`，并清理打包暂存目录）读取 `scripts/version.sh`，先校验 `.build/Fledge.app` 的版本与 build 号一致，再生成 `dist/Fledge-1.2.3.dmg`（`hdiutil verify` 校验）并在 `dist/` 写入 `Fledge-1.2.3.dmg.sha256`（内容为 `<sha256>  Fledge-1.2.3.dmg`，可在 `dist/` 内直接 `shasum -a 256 -c` 校验）。
+  `bash scripts/make_dmg.sh`（卷图标与 `.dmg` 文件图标均使用品牌徽标 `Resources/Fledge.icns`，并清理打包暂存目录）读取 `scripts/version.sh`，先校验 `.build/Fledge.app` 的版本与 build 号一致，再生成 `dist/Fledge-1.2.4.dmg`（`hdiutil verify` 校验）并在 `dist/` 写入 `Fledge-1.2.4.dmg.sha256`（内容为 `<sha256>  Fledge-1.2.4.dmg`，可在 `dist/` 内直接 `shasum -a 256 -c` 校验）。
 - **性能基准复现**：`bash scripts/bench.sh [--no-build] [--rounds N]` 依次编译应用、启动模拟 LLM、运行 `Fledge --bench --mock …` 并输出可解析的 `BENCH <key> <value> <unit>` 行（同时保存到 `.build/bench/bench-latest.log`）。覆盖指标与测量方法：
   - 冷启动到菜单栏图标出现：`Fledge --bench-launch` 从进程入口计时到状态栏按钮窗口可见，运行 5 次取中位数（同时给出脚本外部 wall time）；
   - 空闲 / 运行中 RSS：真实 GUI 空闲驻留由 `Fledge --bench-idle` 启动 2 秒后读取；无界面基准进程在启动后测空闲、在流式任务进行中用后台采样器记录峰值（`phys_footprint` 与 `resident_size` 双指标）；

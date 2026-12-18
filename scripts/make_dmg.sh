@@ -28,6 +28,11 @@ if [ ! -f "$ICON" ]; then
     echo "brand icon missing: $ICON" >&2
     exit 1
 fi
+if [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIconFile' "$APP/Contents/Info.plist" 2>/dev/null || true)" != "Fledge" ] \
+    || [ ! -s "$APP/Contents/Resources/Fledge.icns" ]; then
+    echo "built app is missing its bundle icon (CFBundleIconFile=Fledge / Contents/Resources/Fledge.icns)" >&2
+    exit 1
+fi
 
 APP_VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist" 2>/dev/null || true)"
 APP_BUILD="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Contents/Info.plist" 2>/dev/null || true)"
@@ -66,6 +71,16 @@ if [ -z "${MOUNTED_DEV}" ] || [ ! -f "$VOL/.VolumeIcon.icns" ]; then
 fi
 /usr/bin/SetFile -a C "$VOL"
 sync
+# Verify the mounted volume really carries the custom-icon flag and icns
+# payload so Finder shows the brand logo for the installer window.
+if ! xattr -l "$VOL" 2>/dev/null | grep -q 'com.apple.FinderInfo'; then
+    echo "failed to set custom volume icon flag on $VOL" >&2
+    exit 1
+fi
+if ! cmp -s "$VOL/.VolumeIcon.icns" "$ICON"; then
+    echo "volume icon does not match $ICON" >&2
+    exit 1
+fi
 hdiutil detach "$MOUNTED_DEV" >/dev/null
 MOUNTED_DEV=""
 
@@ -74,11 +89,10 @@ rm -f "$RW"
 hdiutil verify "$DIST/$NAME" >/dev/null && echo "==> dmg verify ok"
 
 # Give the .dmg file itself the Fledge brand logo as its Finder icon too.
-ICON_TOOL="$ROOT/.build/set_file_icon"
-if [ ! -x "$ICON_TOOL" ] || [ "$ROOT/scripts/set_file_icon.swift" -nt "$ICON_TOOL" ]; then
-    swiftc "$ROOT/scripts/set_file_icon.swift" -framework AppKit -o "$ICON_TOOL" >/dev/null
-fi
-"$ICON_TOOL" "$ICON" "$DIST/$NAME"
+# Finder keeps this in extended attributes (FinderInfo + ResourceFork), which
+# Git and HTTP transfers drop; scripts/set_dmg_icon.sh applies and verifies it
+# and can be re-run after a clone/checkout without changing the SHA-256.
+bash "$ROOT/scripts/set_dmg_icon.sh" "$DIST/$NAME"
 echo "==> packaging Fledge ${FLEDGE_VERSION} (build ${FLEDGE_BUILD}) -> dist/${NAME}"
 ( cd "$DIST" && shasum -a 256 "$NAME" | tee "$NAME.sha256" )
 ls -lh "$DIST/$NAME"
