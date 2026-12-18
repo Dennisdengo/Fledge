@@ -1,0 +1,7 @@
+"CFBundleDisplayName" = "初羽";
+"CFBundleName" = "初羽";
+"NSHumanReadableCopyright" = "MIT License · Copyright © 2026 初羽（Fledge）";
+"NSMicrophoneUsageDescription" = "初羽在你按住快捷键说话时使用麦克风采集语音，用于系统语音识别实时转写；录音不会保存或上传。";
+"NSSpeechRecognitionUsageDescription" = "初羽使用系统语音识别把你说的话实时转写成文字；录音不会保存或上传。";
+"NSAppleEventsUsageDescription" = "初羽在被你要求「打开某个应用或链接」时使用。";
+"NSCameraUsageDescription" = "初羽只在你打开「按需拍摄摄像头画面」并在对话中明确提问需要看画面（例如“我手里拿的是什么”）时使用摄像头：临时拍摄一张静止画面，作为图片输入发给你选定的模型，拍完立即关闭并释放摄像头。不会录制、保存或上传到别处。";

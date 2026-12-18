@@ -1,0 +1,7 @@
+"CFBundleDisplayName" = "Fledge";
+"CFBundleName" = "Fledge";
+"NSHumanReadableCopyright" = "MIT License · Copyright © 2026 Fledge";
+"NSMicrophoneUsageDescription" = "Fledge uses the microphone while you hold the hotkey to talk, capturing audio for live transcription by system speech recognition; recordings are never stored or uploaded.";
+"NSSpeechRecognitionUsageDescription" = "Fledge uses system speech recognition to transcribe what you say in real time; recordings are never stored or uploaded.";
+"NSAppleEventsUsageDescription" = "Fledge uses Apple Events when you ask it to open an app or a link.";
+"NSCameraUsageDescription" = "Fledge uses the camera only when you have turned on On-demand camera snapshots and explicitly ask a question that needs to see what you are showing (e.g. “What am I holding?”): it takes one temporary still frame, sends it as image input to your selected model, and closes and releases the camera right after. Nothing is recorded, saved or uploaded elsewhere.";

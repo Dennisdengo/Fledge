@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Build output
+.build/
+.build*/
+build/
+*.xcuserstate
+
+# Local-only backups / tooling
+.workbuddy/
+scripts/__pycache__/
+__pycache__/
+*.pyc
+*.pyo
+
+# Release artifacts: only the latest installer is tracked (see README / Releases)
+dist/*
+!dist/Fledge-1.2.3.dmg
+!dist/Fledge-1.2.3.dmg.sha256

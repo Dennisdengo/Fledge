@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Fledge</string>
+	<key>CFBundleExecutable</key>
+	<string>Fledge</string>
+	<key>CFBundleIconFile</key>
+	<string>Fledge</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.fledge.app</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Fledge</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.2.3</string>
+	<key>CFBundleVersion</key>
+	<string>15</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Fledge uses Apple Events when you ask it to open an app or a link.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Fledge uses the camera only when you have turned on On-demand camera snapshots and explicitly ask a question that needs to see what you are showing (e.g. “What am I holding?”): it takes one temporary still frame, sends it as image input to your selected model, and closes and releases the camera right after. Nothing is recorded, saved or uploaded elsewhere.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>MIT License · Copyright © 2026 Fledge (初羽)</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Fledge uses the microphone while you hold the hotkey or talk in hands-free mode, turning your speech into text with system speech recognition. Recordings are never stored or uploaded.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Fledge uses system speech recognition to transcribe what you say; recordings are never stored or uploaded.</string>
+</dict>
+</plist>
